@@ -5,13 +5,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace API.Controllers;
 
-public class UsersController : BaseApiController
+public class UsersController(DataContext context) : BaseApiController
 {
-    private readonly DataContext _context;
-    public UsersController(DataContext context)
-    {
-        _context = context;
-    }
+    private readonly DataContext _context = context;
 
     [HttpGet]
     public async Task<ActionResult<IEnumerable<AppUser>>> GetUsers()
