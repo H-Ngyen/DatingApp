@@ -5,12 +5,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace API.Controllers;
 
-[ApiController]
-[Route("api/users")]
-public class UserController : ControllerBase
+public class UsersController : BaseApiController
 {
     private readonly DataContext _context;
-    public UserController(DataContext context)
+    public UsersController(DataContext context)
     {
         _context = context;
     }
@@ -21,10 +19,10 @@ public class UserController : ControllerBase
         return await _context.Users.ToListAsync();
     }
 
-    [HttpGet("{Id}")]
-    public async Task<ActionResult<AppUser>> GetUser(int Id)
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<AppUser>> GetUser(int id)
     {
-        var user = await _context.Users.FindAsync(Id);
+        var user = await _context.Users.FindAsync(id);
         return user == null ? NotFound() : user;
     }
 }
