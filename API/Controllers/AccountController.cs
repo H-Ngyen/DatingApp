@@ -6,7 +6,6 @@ using API.Entities;
 using API.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Query.Internal;
 
 namespace API.Controllers;
 
@@ -59,5 +58,4 @@ public class AccountController(DataContext context, ITokenService tokenService) 
     {
         return await _context.Users.AnyAsync(user => user.UserName.ToLower() == Username.ToLower());
     }
-
 }

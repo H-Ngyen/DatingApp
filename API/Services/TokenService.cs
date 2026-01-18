@@ -11,20 +11,19 @@ public class TokenService(IConfiguration config) : ITokenService
 {
     public string CreateToken(AppUser user)
     {
-        var tokenKey = config["TokenKey"] ?? throw new InvalidOperationException("Cannot access TokenKey from appsettings");
+        var tokenKey = config["TokenKey"] ?? throw new InvalidOperationException("Cannot access TokenKey");
         if (tokenKey.Length < 64)
         {
             throw new InvalidOperationException("Tokenkey needs to longer");
         }
-        var _key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(tokenKey));
 
+        var _key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(tokenKey));
         var claims = new List<Claim>
         {
           new (ClaimTypes.NameIdentifier, user.UserName)
         };
 
         var cerds = new SigningCredentials(_key, SecurityAlgorithms.HmacSha512Signature);
-
         var tokenDescriptor = new SecurityTokenDescriptor
         {
             Subject = new ClaimsIdentity(claims),
@@ -33,9 +32,7 @@ public class TokenService(IConfiguration config) : ITokenService
         };
 
         var tokenHandler = new JwtSecurityTokenHandler();
-
         var token = tokenHandler.CreateToken(tokenDescriptor);
-
         return tokenHandler.WriteToken(token);
     }
 }
